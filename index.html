@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo List App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> Todo List</h1>
+            <p class="subtitle">Organize your tasks efficiently</p>
+        </header>
+        
+        <main class="todo-app">
+            <!-- Input Section -->
+<div class="input-section">
+    <div class="input-group">
+        <input 
+            type="text" 
+            id="task-input" 
+            placeholder="What needs to be done?"
+            autocomplete="off"
+        >
+        <button id="add-btn" class="btn-primary">
+            <i class="fas fa-plus"></i> Add Task
+        </button>
+    </div>
+    
+    <div class="quick-actions">
+        <button class="quick-btn" data-priority="high">
+            <i class="fas fa-exclamation-circle"></i> High Priority
+        </button>
+        <button class="quick-btn" data-priority="today">
+            <i class="fas fa-calendar-day"></i> Due Today
+        </button>
+        <button class="quick-btn" data-priority="shopping">
+            <i class="fas fa-shopping-cart"></i> Shopping
+        </button>
+    </div>
+</div>
+<!-- Stats & Filters -->
+<div class="controls">
+    <div class="stats">
+        <span class="stat">
+            <i class="fas fa-list-check"></i>
+            <span id="total-tasks">0</span> total
+        </span>
+        <span class="stat">
+            <i class="fas fa-clock"></i>
+            <span id="active-tasks">0</span> active
+        </span>
+        <span class="stat">
+            <i class="fas fa-check-circle"></i>
+            <span id="completed-tasks">0</span> done
+        </span>
+    </div>
+    
+    <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+        <button class="filter-btn" id="clear-completed">
+            <i class="fas fa-trash"></i> Clear Completed
+        </button>
+    </div>
+</div>
+<!-- Tasks List -->
+<div class="tasks-container">
+    <div class="tasks-list" id="tasks-list">
+        <!-- Tasks will be added here dynamically -->
+        
+        <!-- Empty state message -->
+        <div class="empty-state" id="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>No tasks yet</h3>
+            <p>Add your first task above to get started!</p>
+        </div>
+        
+        <!-- Sample task template (hidden) -->
+        <div class="task-item template" style="display: none;">
+            <div class="task-check">
+                <input type="checkbox" class="task-checkbox">
+                <span class="checkmark"></span>
+            </div>
+            
+            <div class="task-content">
+                <input type="text" class="task-text" readonly>
+                <div class="task-meta">
+                    <span class="task-priority low">Low</span>
+                    <span class="task-date">Today</span>
+                </div>
+            </div>
+            
+            <div class="task-actions">
+                <button class="action-btn edit-btn" title="Edit">
+                    <i class="fas fa-edit"></i>
+                </button>
+                <button class="action-btn delete-btn" title="Delete">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button class="action-btn drag-btn" title="Drag">
+                    <i class="fas fa-grip-vertical"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+        </main>
+        
+        <footer>
+            <p>Built by <span class="author">kal</span> | Total tasks: <span id="task-count">0</span></p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
